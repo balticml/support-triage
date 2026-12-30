@@ -1,0 +1,17 @@
+# Cheapest Gemini model, zero-shot with the label list. The free tier allows 500 requests a day,
+# so 25 messages per request finish the test split in one day.
+name: baseline-gemini-3.5-flash-lite
+backend: gemini
+model: gemini-3.5-flash-lite
+host: https://generativelanguage.googleapis.com
+batch_size: 25
+locales: all
+split: test
+limit_per_locale: 1000
+seed: 42
+temperature: 0.0
+num_predict: 2048
+parallel: 2
+timeout_s: 300
+price_usd_per_m_input: 0.30
+price_usd_per_m_output: 2.50

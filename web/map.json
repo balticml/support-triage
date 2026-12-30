@@ -1,0 +1,177 @@
+{
+  "run": "20261103-114307-mmbert-small",
+  "base_model": "jhu-clsp/mmBERT-small",
+  "split": "validation",
+  "method": "ring ordered by classical MDS of base-model class centroids (cosine)",
+  "n": 3000,
+  "classes": [
+    {
+      "label": "create_account",
+      "department": "ACCOUNT",
+      "x": -0.4601,
+      "y": 0.8879
+    },
+    {
+      "label": "delete_account",
+      "department": "ACCOUNT",
+      "x": -0.8544,
+      "y": 0.5196
+    },
+    {
+      "label": "edit_account",
+      "department": "ACCOUNT",
+      "x": -0.3349,
+      "y": 0.9423
+    },
+    {
+      "label": "recover_password",
+      "department": "ACCOUNT",
+      "x": -0.6826,
+      "y": 0.7308
+    },
+    {
+      "label": "registration_problems",
+      "department": "ACCOUNT",
+      "x": -0.7757,
+      "y": 0.6311
+    },
+    {
+      "label": "switch_account",
+      "department": "ACCOUNT",
+      "x": -0.5767,
+      "y": 0.817
+    },
+    {
+      "label": "check_cancellation_fee",
+      "department": "CANCEL",
+      "x": 0.4601,
+      "y": -0.8879
+    },
+    {
+      "label": "contact_customer_service",
+      "department": "CONTACT",
+      "x": 0.1362,
+      "y": -0.9907
+    },
+    {
+      "label": "contact_human_agent",
+      "department": "CONTACT",
+      "x": 0.0,
+      "y": -1.0
+    },
+    {
+      "label": "delivery_options",
+      "department": "DELIVERY",
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "label": "delivery_period",
+      "department": "DELIVERY",
+      "x": 0.9907,
+      "y": -0.1362
+    },
+    {
+      "label": "complaint",
+      "department": "FEEDBACK",
+      "x": -0.7308,
+      "y": -0.6826
+    },
+    {
+      "label": "review",
+      "department": "FEEDBACK",
+      "x": -0.817,
+      "y": -0.5767
+    },
+    {
+      "label": "check_invoice",
+      "department": "INVOICE",
+      "x": 0.9423,
+      "y": 0.3349
+    },
+    {
+      "label": "get_invoice",
+      "department": "INVOICE",
+      "x": 0.8879,
+      "y": 0.4601
+    },
+    {
+      "label": "cancel_order",
+      "department": "ORDER",
+      "x": 0.6826,
+      "y": 0.7308
+    },
+    {
+      "label": "change_order",
+      "department": "ORDER",
+      "x": 0.4601,
+      "y": 0.8879
+    },
+    {
+      "label": "place_order",
+      "department": "ORDER",
+      "x": 0.3349,
+      "y": 0.9423
+    },
+    {
+      "label": "track_order",
+      "department": "ORDER",
+      "x": 0.5767,
+      "y": 0.817
+    },
+    {
+      "label": "check_payment_methods",
+      "department": "PAYMENT",
+      "x": -0.3349,
+      "y": -0.9423
+    },
+    {
+      "label": "payment_issue",
+      "department": "PAYMENT",
+      "x": -0.4601,
+      "y": -0.8879
+    },
+    {
+      "label": "check_refund_policy",
+      "department": "REFUND",
+      "x": 0.7308,
+      "y": -0.6826
+    },
+    {
+      "label": "get_refund",
+      "department": "REFUND",
+      "x": 0.817,
+      "y": -0.5767
+    },
+    {
+      "label": "track_refund",
+      "department": "REFUND",
+      "x": 0.8879,
+      "y": -0.4601
+    },
+    {
+      "label": "change_shipping_address",
+      "department": "SHIPPING",
+      "x": -0.9907,
+      "y": -0.1362
+    },
+    {
+      "label": "set_up_shipping_address",
+      "department": "SHIPPING",
+      "x": -0.9629,
+      "y": -0.2698
+    },
+    {
+      "label": "newsletter_subscription",
+      "department": "SUBSCRIPTION",
+      "x": -0.9791,
+      "y": 0.2035
+    },
+    {
+      "label": "out_of_scope",
+      "department": "",
+      "x": 0.0,
+      "y": 1.0
+    }
+  ]
+}

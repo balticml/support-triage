@@ -1,0 +1,25 @@
+# The same recipe on mmBERT-base, without the hand-written messages: the reference point for
+# what model size buys on its own.
+name: mmbert-base
+model: jhu-clsp/mmBERT-base
+train_locales: all
+eval_locales: all
+max_length: 96
+epochs: 4
+learning_rate: 3.0e-5
+batch_size: 32
+eval_batch_size: 256
+warmup_ratio: 0.06
+weight_decay: 0.05
+lr_scheduler: linear
+label_smoothing: 0.1
+dropout: 0.1
+select_best: true
+oos: true
+oos_limit_per_locale: 1500
+oos_weight: 0.3
+augment: 0.3
+wrap: 0.7
+distract: 0.4
+bf16: true
+seed: 42

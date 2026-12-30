@@ -1,0 +1,33 @@
+# The shipped recipe: 27 request intents plus out_of_scope (FLORES-200 + Tatoeba sentences, see
+# oos.py). Every input is lower-cased and stripped of punctuation first (text.normalise_text),
+# in training and in the widget alike. 30% of training rows get a typo or a swapped word and 70%
+# are wrapped into a message with greeting, details and sign-off (train.wrap_message); 40% of
+# request rows get an unrelated sentence attached, so that rich text alone never means
+# out_of_scope. 1,465 hand-written messages (data/realistic/train.jsonl, disjoint from the test
+# messages) are repeated 12 times.
+name: mmbert-small
+model: jhu-clsp/mmBERT-small
+train_locales: all
+eval_locales: all
+max_length: 96
+epochs: 4
+learning_rate: 5.0e-5
+batch_size: 64
+eval_batch_size: 256
+warmup_ratio: 0.06
+weight_decay: 0.05
+lr_scheduler: linear
+label_smoothing: 0.1
+dropout: 0.1
+layers: 16  # of 22: the lower layers carry what the head needs, see README
+select_best: true
+oos: true
+oos_limit_per_locale: 1500
+oos_weight: 0.3
+augment: 0.3
+wrap: 0.7
+distract: 0.4
+bf16: true
+seed: 42
+realistic_train: data/realistic/train.jsonl
+realistic_repeat: 12

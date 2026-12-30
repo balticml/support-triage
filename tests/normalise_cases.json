@@ -1,0 +1,50 @@
+[
+  {
+    "text": "  Where is my order #48213, please?!  ",
+    "normalised": "where is my order 48213 please"
+  },
+  {
+    "text": "What's the refund policy?",
+    "normalised": "what's the refund policy"
+  },
+  {
+    "text": "I can’t log in to my account!",
+    "normalised": "i cant log in to my account"
+  },
+  {
+    "text": "Dzień dobry… piszę w sprawie CZAJNIKA.",
+    "normalised": "dzień dobry piszę w sprawie czajnika"
+  },
+  {
+    "text": "Hallo,\tich habe gestern\nzwei Paar Laufschuhe bestellt (ORD-77102).",
+    "normalised": "hallo ich habe gestern zwei paar laufschuhe bestellt ord77102"
+  },
+  {
+    "text": "Bonjour, je n'arrive plus à me connecter — pouvez-vous m'aider ?",
+    "normalised": "bonjour je n'arrive plus à me connecter pouvezvous m'aider"
+  },
+  {
+    "text": "¿Dónde está mi pedido? ¡Gracias!",
+    "normalised": "dónde está mi pedido gracias"
+  },
+  {
+    "text": "Order «55910» costs €89.99 + 19% VAT",
+    "normalised": "order 55910 costs €8999 + 19 vat"
+  },
+  {
+    "text": "ÉCOLE Straße İstanbul",
+    "normalised": "école straße i̇stanbul"
+  },
+  {
+    "text": "Dobrý den, chtěla bych změnit adresu: Brno/Česko",
+    "normalised": "dobrý den chtěla bych změnit adresu brnočesko"
+  },
+  {
+    "text": "",
+    "normalised": ""
+  },
+  {
+    "text": "!!! ...",
+    "normalised": ""
+  }
+]

@@ -1,0 +1,16 @@
+# Open LLM you could run yourself (Ollama, int4), zero-shot with the label list: the reference
+# for "just use an LLM" without an API bill.
+name: baseline-qwen2.5-7b
+backend: ollama
+model: qwen2.5:7b-instruct-q4_K_M
+host: http://localhost:11434
+batch_size: 25
+locales: all
+split: test
+limit_per_locale: 1000
+seed: 42
+temperature: 0.0
+num_ctx: 4096
+num_predict: 400
+parallel: 2
+timeout_s: 300

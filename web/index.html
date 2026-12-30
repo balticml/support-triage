@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage widget: dev page</title>
+<style>
+  /* Stand-in for the website's style.css: its tokens and the page classes around the widget.
+     The widget's own rules are in triage-widget.css, the file the website links too. */
+  :root{
+    --paper:#EEF2F3; --white:#FFFFFF; --ink:#111111; --text:#333333; --muted:#444444;
+    --sea:#1D5566; --deep:#0E2E38; --amber:#E3A22A; --hair:#2A5562; --mist:#C9D3D6;
+    /* sea-greys beside --mist (hairlines): --tint for highlighted text and quiet fills, --haze for
+       chart bars and the border of an undecided tag */
+    --tint:#DCE7EA; --haze:#B5C8CE;
+    /* fallbacks in order: macOS, Windows, Linux, generic */
+    --display:Jost,"IBM Plex Sans",Futura,"Century Gothic",system-ui,sans-serif;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  main{max-width:760px;margin:0 auto;padding:48px 16px}
+  h1{margin:0 0 24px;font:500 28px var(--display)}
+  p.hint{font-size:14px;color:var(--muted)}
+  code{font-family:var(--mono);overflow-wrap:anywhere}
+  .panel{flex:999 1 520px;min-width:0;background:var(--white);padding:32px;display:flex;flex-direction:column;gap:20px}
+  @media (max-width:640px){.panel{padding:16px}}
+  .eyebrow{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea)}
+  .notice{margin:0;font-family:var(--mono);font-size:12px;color:var(--muted);min-height:1.5em}
+</style>
+<link rel="stylesheet" href="./triage-widget.css">
+</head>
+<body>
+<main>
+  <h1>Support triage widget: dev page</h1>
+  <div class="panel" id="demo"></div>
+  <p class="hint">
+    Default: loads <code>balticml/mmbert-small-support-triage</code> from Hugging Face.
+    Local export: serve the repo root (<code>python -m http.server 8000</code>) and open
+    <code>/web/?local=mmbert-small-support-triage</code> to load <code>/artifacts/mmbert-small-support-triage/</code>;
+    <code>&amp;extra-light=mmbert-small-support-triage-extra-light</code> loads the extra-light model from there too, <code>&amp;low=1</code> or <code>0</code> sets low-memory mode.
+    The support switches in README (<code>?debug</code>, <code>?device=</code>, <code>?model=</code>, <code>?cache=</code>, <code>?wasm=</code>, <code>?threads=</code>) work here as on the site.
+  </p>
+</main>
+<script type="module">
+  import { createTriageWidget } from "./triage-widget.js";
+  const q = new URLSearchParams(location.search);
+  const local = q.get("local");
+  const widget = createTriageWidget(document.querySelector("#demo"), {
+    ...(local ? { localModelPath: "/artifacts/", modelId: local } : {}),
+    ...(q.get("extra-light") ? { localModelPath: "/artifacts/", extraLightModelId: q.get("extra-light") } : {}),
+    ...(q.get("low") ? { lowMemory: q.get("low") === "1" } : {}),
+  });
+  window.triageWidget = widget; // for manual poking in the console
+</script>
+</body>
+</html>

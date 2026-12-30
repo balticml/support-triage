@@ -1,0 +1,17 @@
+# Two locales, a few hundred rows per locale: checks the pipeline end to end in minutes.
+name: smoke
+model: jhu-clsp/mmBERT-small
+train_locales: en,pl
+eval_locales: en,pl
+limit_per_locale: 512
+max_length: 96
+epochs: 1
+learning_rate: 5.0e-5
+batch_size: 32
+oos: true
+oos_weight: 0.3
+augment: 0.3
+wrap: 0.7
+distract: 0.4
+bf16: true
+seed: 42

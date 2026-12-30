@@ -1,0 +1,114 @@
+[project]
+name = "support-triage"
+version = "1.11.2"
+description = "Customer support message triage in 10 European languages with a fine-tuned mmBERT-small, benchmarked against a zero-shot LLM, exported to ONNX for in-browser inference."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Mikołaj Synak", email = "mikolaj.synak@balticml.eu" }]
+keywords = ["text-classification", "customer-support", "mmbert", "onnx", "transformers.js"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Private :: Do Not Upload",
+]
+dependencies = [
+    "torch>=2.8",
+    "transformers>=4.57,<5",
+    "tokenizers>=0.22",
+    "huggingface_hub>=0.30",
+    "datasets>=3.6,<4",
+    "accelerate>=1.0",
+    "scikit-learn>=1.5",
+    "numpy>=1.26,<3",
+    "pyyaml>=6",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Repository = "https://github.com/balticml/support-triage"
+Model = "https://huggingface.co/balticml/mmbert-small-support-triage"
+Demo = "https://balticml.eu/demos/support-triage/"
+
+[project.scripts]
+triage-data = "support_triage.data:main"
+triage-oos = "support_triage.oos:main"
+triage-translate = "support_triage.translate:main"
+triage-train = "support_triage.train:main"
+triage-eval = "support_triage.evaluate:main"
+triage-baseline = "support_triage.baseline_llm:main"
+triage-export = "support_triage.export_onnx:main"
+triage-map = "support_triage.intent_map:main"
+triage-prune-tokenizer = "support_triage.tokenizer_prune:main"
+triage-report = "support_triage.report:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/support_triage"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "pre-commit>=4",
+    "mypy>=2.4",
+    "types-pyyaml>=6.0",
+]
+
+# torch always comes from the CUDA 12.8 index (required for Blackwell / RTX 50xx).
+# CPU-only machines and CI: `uv sync --no-install-package torch` then
+# `uv pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "RET", "PIE", "PT", "PTH", "ARG", "PL",
+    "D", "RUF",
+]
+ignore = [
+    "D1",       # docstrings where they say more than the name, not on every function
+    "D401",     # docstrings describe what a function returns, e.g. "Class names in id order"
+    "PLR2004",  # the remaining literals are domain constants (probabilities, shares) in place
+    "PLC0415",  # optional or slow imports where used (tests build their tiny model lazily)
+    "RUF001", "RUF002", "RUF003",  # the data and the docstrings are multilingual on purpose
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+strict = true
+warn_unreachable = true
+untyped_calls_exclude = ["transformers"]  # from_pretrained and friends carry no annotations
+
+[[tool.mypy.overrides]]
+# Installed without type information (no py.typed, no stubs).
+module = ["datasets.*", "onnxruntime.*", "sklearn.*", "tokenizers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q", "--strict-markers", "--strict-config"]
+xfail_strict = true

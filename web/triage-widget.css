@@ -1,0 +1,39 @@
+/* Styles of everything triage-widget.js creates. They use the page's tokens (--ink, --paper,
+   --sea, --mist, --sans, --mono, ...; web/index.html has the list) and the page's .panel, .eyebrow and .notice. */
+.inbox-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.inbox-head .eyebrow,.why .eyebrow,.panel label.eyebrow{font-size:12px;color:var(--muted)}
+.sort{font:500 16px var(--sans);padding:12px 22px;border:2px solid var(--ink);background:var(--amber);color:var(--ink);cursor:pointer}
+.sort:hover,.sort:focus-visible{background:var(--ink);color:var(--white);outline:none}
+.sort:disabled{background:var(--paper);color:var(--muted);cursor:default}
+.inbox{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.msg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--mist)}
+.msg .from{font-weight:500}
+.msg .text{color:var(--muted);font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.msg .slot{grid-column:1/-1;min-height:24px;display:flex}
+.msg.done .text{color:var(--text)}
+.tag{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-family:var(--mono);font-size:13px}
+.tag .dep{background:var(--sea);color:var(--white);padding:3px 8px;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.tag.oos .dep,.tag.unsure .dep{background:transparent;color:var(--muted);border:1px solid var(--haze)}
+.tag .v{color:var(--muted)}
+.tag .tone{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--ink)}
+.tag .tone.positive{border-color:var(--sea);color:var(--sea)}
+/* the widget's textarea carries no class */
+.panel textarea:not([class]){font:18px/1.4 var(--sans);padding:14px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-width:0;width:100%;resize:vertical}
+.panel textarea:not([class]):focus-visible{border-color:var(--sea);outline:2px solid var(--sea);outline-offset:0}
+.result{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;min-height:24px}
+.result .alts{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.notice.extra-light-note{min-height:0;font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--ink);background:var(--paper);border-left:4px solid var(--sea);padding:10px 14px}
+.debug-log{margin:0;padding:10px 12px;font:11px/1.45 var(--mono);background:var(--paper);border:1px solid var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.why{display:flex;flex-direction:column;gap:8px}
+.why-text{margin:0;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+.why-text .w{padding:1px 2px;background:rgba(29,85,102,calc(var(--w,0)*.55));color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tmap{margin:0;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:16px}
+.tmap-svg{display:block;width:100%;background:var(--paper)}
+.tmap-node{fill:var(--sea);fill-opacity:calc(.28 + var(--p,0)*.72);transition:r .3s ease}
+.tmap-dep{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--muted)}
+.tmap-tag{font:500 13px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.tmap-links line{stroke:var(--sea);stroke-width:1.5;stroke-opacity:calc(.2 + var(--p,0)*.8)}
+.tmap-you{fill:var(--ink);stroke:var(--white);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.tmap-node{transition:none}}
+@media (max-width:560px){.msg{grid-template-columns:1fr}}

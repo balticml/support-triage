@@ -1,0 +1,16 @@
+# Gemini 3.8 Flash, same protocol. Free tier: 20 requests a day, so 200 messages per request.
+name: baseline-gemini-3.8-flash
+backend: gemini
+model: gemini-3.8-flash
+host: https://generativelanguage.googleapis.com
+batch_size: 200
+locales: all
+split: test
+limit_per_locale: 1000
+seed: 42
+temperature: 0.0
+num_predict: 8192
+parallel: 1
+timeout_s: 600
+price_usd_per_m_input: 0.75
+price_usd_per_m_output: 3.75
